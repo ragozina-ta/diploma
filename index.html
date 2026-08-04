@@ -93,6 +93,101 @@
       to { opacity: 1; transform: translateY(0); }
     }
     .hero { text-align: center; padding: 3rem 1rem 2.5rem; }
+    .idea-cta {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.65rem;
+      max-width: 640px; width: 100%;
+      margin: 0 auto 1.75rem;
+      padding: 1rem 1.4rem;
+      border: none; border-radius: 16px;
+      font-family: inherit; font-size: clamp(0.92rem, 2.4vw, 1.05rem);
+      font-weight: 800; line-height: 1.35; text-align: center; cursor: pointer;
+      color: #0b1220;
+      background: linear-gradient(120deg, #fbbf24 0%, #34d399 45%, #60a5fa 100%);
+      background-size: 200% 200%;
+      box-shadow: 0 10px 36px rgba(251,191,36,0.35), 0 0 0 1px rgba(255,255,255,0.15) inset;
+      animation: ideaPulse 2.8s ease-in-out infinite, ideaShine 6s ease infinite;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .idea-cta:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 16px 44px rgba(52,211,153,0.4), 0 0 0 1px rgba(255,255,255,0.2) inset;
+    }
+    .idea-cta-icon { font-size: 1.25rem; flex-shrink: 0; }
+    @keyframes ideaPulse {
+      0%, 100% { box-shadow: 0 10px 36px rgba(251,191,36,0.35), 0 0 0 1px rgba(255,255,255,0.15) inset; }
+      50% { box-shadow: 0 14px 48px rgba(96,165,250,0.45), 0 0 0 1px rgba(255,255,255,0.2) inset; }
+    }
+    @keyframes ideaShine {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+    .picker-header { text-align: center; margin-bottom: 2rem; max-width: 720px; margin-left: auto; margin-right: auto; }
+    .picker-header h2 {
+      font-family: 'Sora', sans-serif;
+      font-weight: 800; font-size: clamp(1.5rem, 3.5vw, 2.2rem);
+      letter-spacing: -0.02em; margin-bottom: 0.6rem;
+    }
+    .picker-header p { color: var(--muted); font-size: 0.95rem; line-height: 1.65; }
+    .picker-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      margin-bottom: 2rem;
+    }
+    .pick-card {
+      position: relative;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.5rem 1.35rem 1.35rem;
+      cursor: pointer; text-align: left;
+      transition: all 0.35s cubic-bezier(0.4,0,0.2,1);
+      overflow: hidden; min-height: 200px;
+      display: flex; flex-direction: column;
+      animation: fadeUp 0.45s ease both;
+    }
+    .pick-card:nth-child(1) { animation-delay: 0.05s; --pick-color: #fbbf24; }
+    .pick-card:nth-child(2) { animation-delay: 0.12s; --pick-color: #34d399; }
+    .pick-card:nth-child(3) { animation-delay: 0.2s; --pick-color: #60a5fa; }
+    .pick-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+      background: var(--pick-color);
+    }
+    .pick-card:hover {
+      transform: translateY(-8px);
+      background: var(--surface-hover);
+      border-color: color-mix(in srgb, var(--pick-color) 45%, transparent);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+    }
+    .pick-card-slot {
+      font-size: 0.7rem; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.08em; color: var(--pick-color); margin-bottom: 0.75rem;
+    }
+    .pick-card-stages {
+      font-size: 0.75rem; color: var(--muted); line-height: 1.45; margin-bottom: 1rem;
+    }
+    .pick-card h3 {
+      font-family: 'Sora', sans-serif;
+      font-size: 1.2rem; font-weight: 800; line-height: 1.3;
+      margin-bottom: 0.75rem; letter-spacing: -0.02em; flex: 1;
+    }
+    .pick-card-meta { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: auto; }
+    .pick-card-hint {
+      margin-top: 1rem; font-size: 0.78rem; font-weight: 600;
+      color: var(--pick-color); opacity: 0.85;
+    }
+    .picker-actions { display: flex; justify-content: center; gap: 0.75rem; flex-wrap: wrap; }
+    .reroll-btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.85rem 1.5rem; border-radius: 14px; border: none;
+      font-family: inherit; font-size: 0.95rem; font-weight: 800; cursor: pointer;
+      color: #0b1220;
+      background: linear-gradient(135deg, #fbbf24, #34d399);
+      box-shadow: 0 8px 28px rgba(251,191,36,0.3);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .reroll-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 36px rgba(52,211,153,0.35);
+    }
     .hero-tag {
       display: inline-flex; align-items: center; gap: 0.5rem;
       padding: 0.45rem 1rem; border-radius: 999px;
@@ -442,6 +537,8 @@
       .mode-switcher { gap: 0.4rem; }
       .mode-btn { font-size: 0.78rem; padding: 0.55rem 0.85rem; }
       .header-badge { display: none; }
+      .picker-grid { grid-template-columns: 1fr; }
+      .idea-cta { font-size: 0.88rem; padding: 0.9rem 1rem; }
     }
   </style>
 </head>
@@ -464,6 +561,10 @@
     <main>
       <div class="view active" id="homeView">
         <section class="hero">
+          <button type="button" class="idea-cta" id="ideaCta">
+            <span class="idea-cta-icon">🎲</span>
+            <span>Нет идей, какие приёмы использовать на сегодняшнем уроке? Нажми здесь!</span>
+          </button>
           <div class="hero-tag">✦ Сборник интерактивных дидактических приёмов</div>
           <h2>Оживите уроки биологии и химии</h2>
           <p>39 приёмов с методикой, примерами, критериями оценки и привязкой к нескольким этапам урока. Смотрите по порядку, темам, этапам или сложности.</p>
@@ -496,6 +597,18 @@
           <p class="topic-page-desc" id="topicDesc"></p>
         </div>
         <div id="levelsContainer"></div>
+      </div>
+
+      <div class="view" id="pickerView">
+        <button class="back-btn" id="pickerBackBtn">← Назад</button>
+        <div class="picker-header">
+          <h2>Подборка на сегодняшний урок</h2>
+          <p>Три случайных приёма по блокам урока: начало → основная часть → завершение. Нажмите на карточку, чтобы открыть подробности.</p>
+        </div>
+        <div class="picker-grid" id="pickerGrid"></div>
+        <div class="picker-actions">
+          <button type="button" class="reroll-btn" id="rerollBtn">↻ Подобрать новые приёмы</button>
+        </div>
       </div>
     </main>
 
@@ -569,6 +682,29 @@ const TOPICS = [
     let currentMode = 'topics';
     const scrollPositions = { all: 0, topics: 0, stages: 0, difficulty: 0 };
     let topicPageScroll = 0;
+    let pickerPageScroll = 0;
+    let activeView = 'home';
+
+    const PICKER_SLOTS = [
+      {
+        key: 'start',
+        title: 'Начало урока',
+        stagesLabel: 'Мотивация · Актуализация · Выявление затруднений',
+        stageIds: ['motivation', 'actualization', 'difficulty']
+      },
+      {
+        key: 'main',
+        title: 'Основная часть',
+        stagesLabel: 'Проект · Реализация · Закрепление · Самоконтроль',
+        stageIds: ['project-build', 'project-realize', 'primary', 'self-control']
+      },
+      {
+        key: 'end',
+        title: 'Завершение урока',
+        stagesLabel: 'Повторение · Рефлексия',
+        stageIds: ['inclusion', 'reflection']
+      }
+    ];
 
     function getMethodStages(method) {
       if (Array.isArray(method.stages) && method.stages.length) {
@@ -769,10 +905,16 @@ const TOPICS = [
       }, 160);
     }
 
+    function setActiveView(viewId) {
+      activeView = viewId;
+      document.getElementById('homeView').classList.toggle('active', viewId === 'home');
+      document.getElementById('topicView').classList.toggle('active', viewId === 'topic');
+      document.getElementById('pickerView').classList.toggle('active', viewId === 'picker');
+    }
+
     function showHome({ restoreScroll = false, resetScroll = false } = {}) {
       currentTopic = null;
-      document.getElementById('homeView').classList.add('active');
-      document.getElementById('topicView').classList.remove('active');
+      setActiveView('home');
       if (resetScroll) scrollPositions[currentMode] = 0;
       requestAnimationFrame(() => {
         window.scrollTo({
@@ -786,8 +928,7 @@ const TOPICS = [
       scrollPositions[currentMode] = window.scrollY;
       currentTopic = TOPICS.find(t => t.id === id);
       if (!currentTopic) return;
-      document.getElementById('homeView').classList.remove('active');
-      document.getElementById('topicView').classList.add('active');
+      setActiveView('topic');
       document.getElementById('topicTitle').textContent = currentTopic.title;
       document.getElementById('topicDesc').textContent = currentTopic.desc;
       const container = document.getElementById('levelsContainer');
@@ -801,10 +942,63 @@ const TOPICS = [
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
+    function pickRandom(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    function methodsForStages(stageIds, excludeIds = []) {
+      return METHODS.filter(m =>
+        !excludeIds.includes(m.id) &&
+        getMethodStages(m).some(s => stageIds.includes(s.id))
+      );
+    }
+
+    function pickThreeMethods() {
+      const picked = [];
+      const used = [];
+      for (const slot of PICKER_SLOTS) {
+        let pool = methodsForStages(slot.stageIds, used);
+        if (!pool.length) pool = methodsForStages(slot.stageIds);
+        const method = pickRandom(pool);
+        picked.push({ slot, method });
+        used.push(method.id);
+      }
+      return picked;
+    }
+
+    function renderPickerCards() {
+      const grid = document.getElementById('pickerGrid');
+      const picks = pickThreeMethods();
+      grid.innerHTML = picks.map(({ slot, method }) => {
+        const level = getLevelInfo(method.level);
+        const topic = getTopicTitle(method.topic);
+        return `<article class="pick-card" data-id="${method.id}">
+          <div class="pick-card-slot">${slot.title}</div>
+          <div class="pick-card-stages">${slot.stagesLabel}</div>
+          <h3>${method.name}</h3>
+          <div class="pick-card-meta">
+            <span class="level-badge ${level.cls}" style="font-size:0.65rem;padding:0.15rem 0.5rem">${level.label.replace(' уровень','')}</span>
+            <span class="method-tag topic">${topic}</span>
+          </div>
+          <div class="pick-card-hint">Подробнее →</div>
+        </article>`;
+      }).join('');
+      grid.querySelectorAll('.pick-card').forEach(card => {
+        card.addEventListener('click', () => openModal(+card.dataset.id));
+      });
+    }
+
+    function showPicker() {
+      if (activeView === 'home') scrollPositions[currentMode] = window.scrollY;
+      setActiveView('picker');
+      renderPickerCards();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
     function openModal(id) {
-      const onTopic = document.getElementById('topicView').classList.contains('active');
       const scrollY = window.scrollY;
-      if (onTopic) topicPageScroll = scrollY;
+      if (activeView === 'topic') topicPageScroll = scrollY;
+      else if (activeView === 'picker') pickerPageScroll = scrollY;
       else scrollPositions[currentMode] = scrollY;
       const m = METHODS.find(x => x.id === id);
       if (!m) return;
@@ -866,15 +1060,23 @@ const TOPICS = [
       overlay.scrollTop = 0;
       document.body.style.overflow = '';
       requestAnimationFrame(() => {
-        const y = document.getElementById('topicView').classList.contains('active')
+        const y = activeView === 'topic'
           ? topicPageScroll
-          : (scrollPositions[currentMode] || 0);
+          : activeView === 'picker'
+            ? pickerPageScroll
+            : (scrollPositions[currentMode] || 0);
         window.scrollTo({ top: y, behavior: 'instant' });
       });
     }
 
     document.getElementById('logoLink').addEventListener('click', e => { e.preventDefault(); showHome({ resetScroll: true }); });
     document.getElementById('backBtn').addEventListener('click', () => showHome({ restoreScroll: true }));
+    document.getElementById('pickerBackBtn').addEventListener('click', () => showHome({ restoreScroll: true }));
+    document.getElementById('ideaCta').addEventListener('click', showPicker);
+    document.getElementById('rerollBtn').addEventListener('click', () => {
+      renderPickerCards();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
     document.getElementById('modalClose').addEventListener('click', closeModal);
     document.getElementById('modalOverlay').addEventListener('click', e => { if (e.target === e.currentTarget) closeModal(); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
