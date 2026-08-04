@@ -683,16 +683,24 @@ const TOPICS = [
     ];
 
     const STAGES = [
-      { id: 'motivation', label: 'Мотивация (самоопределение) к учебной деятельности', order: 1 },
-      { id: 'actualization', label: 'Актуализация знаний и фиксирование затруднений', order: 2 },
-      { id: 'difficulty', label: 'Выявление места и причины затруднений', order: 3 },
-      { id: 'project-build', label: 'Построение проекта выхода из затруднения', order: 4 },
-      { id: 'project-realize', label: 'Реализация построенного проекта', order: 5 },
-      { id: 'primary', label: 'Первичное закрепление во внешней речи', order: 6 },
-      { id: 'self-control', label: 'Самостоятельная работа с самопроверкой', order: 7 },
-      { id: 'inclusion', label: 'Включение в систему знаний и повторение', order: 8 },
-      { id: 'reflection', label: 'Рефлексия учебной деятельности', order: 9 }
+      { id: 'motivation', label: 'Мотивация (самоопределение) к учебной деятельности', order: 1, icon: '🚀', color: '#fbbf24', desc: 'Вовлечение в тему и самоопределение к учебной деятельности' },
+      { id: 'actualization', label: 'Актуализация знаний и фиксирование затруднений', order: 2, icon: '💡', color: '#fb923c', desc: 'Активация опорных знаний и фиксация затруднений' },
+      { id: 'difficulty', label: 'Выявление места и причины затруднений', order: 3, icon: '🔍', color: '#f87171', desc: 'Поиск причины затруднения и формулировка проблемы' },
+      { id: 'project-build', label: 'Построение проекта выхода из затруднения', order: 4, icon: '🗺️', color: '#c084fc', desc: 'Планирование способа выхода из затруднения' },
+      { id: 'project-realize', label: 'Реализация построенного проекта', order: 5, icon: '⚙️', color: '#818cf8', desc: 'Изучение нового и реализация выбранного способа' },
+      { id: 'primary', label: 'Первичное закрепление во внешней речи', order: 6, icon: '🗣️', color: '#34d399', desc: 'Проговаривание и первичное закрепление материала' },
+      { id: 'self-control', label: 'Самостоятельная работа с самопроверкой', order: 7, icon: '✅', color: '#2dd4bf', desc: 'Самостоятельная практика и проверка по эталону' },
+      { id: 'inclusion', label: 'Включение в систему знаний и повторение', order: 8, icon: '🔗', color: '#60a5fa', desc: 'Обобщение, связи с изученным ранее и повторение' },
+      { id: 'reflection', label: 'Рефлексия учебной деятельности', order: 9, icon: '🪞', color: '#e879f9', desc: 'Осмысление результата и учебной деятельности' }
     ];
+
+    const LEVEL_META = {
+      simple: { icon: '🌱', color: '#34d399', desc: 'Быстрая актуализация, проверка знаний и рефлексия' },
+      medium: { icon: '🌿', color: '#fbbf24', desc: 'Аналитическое мышление и групповая работа' },
+      hard: { icon: '🌳', color: '#f87171', desc: 'Глубокий анализ, проектирование и творчество' }
+    };
+
+    const SKILL_COLORS = ['#34d399', '#60a5fa', '#a78bfa', '#fbbf24', '#fb923c', '#f472b6', '#2dd4bf', '#818cf8', '#f87171', '#a3e635'];
 
     let currentTopic = null;
     let currentMode = 'topics';
@@ -877,17 +885,24 @@ const TOPICS = [
       });
     }
 
+    function renderBrowseCard({ color, icon, title, desc, count, attrs }) {
+      return `<article class="topic-card" ${attrs} style="--topic-color:${color}">
+        <div class="topic-icon">${icon}</div>
+        <h3>${title}</h3>
+        <p>${desc}</p>
+        <div class="topic-count">${count} ${pluralize(count, 'приём', 'приёма', 'приёмов')}</div>
+      </article>`;
+    }
+
     function buildPanelContent(mode) {
       if (mode === 'topics') {
         return `<h3 class="section-title">Темы курса</h3>
           <div class="topics-grid">${TOPICS.map(t => {
             const count = METHODS.filter(m => m.topic === t.id).length;
-            return `<article class="topic-card" data-topic="${t.id}" style="--topic-color:${t.color}">
-              <div class="topic-icon">${t.icon}</div>
-              <h3>${t.title}</h3>
-              <p>${t.desc}</p>
-              <div class="topic-count">${count} ${pluralize(count, 'приём', 'приёма', 'приёмов')}</div>
-            </article>`;
+            return renderBrowseCard({
+              color: t.color, icon: t.icon, title: t.title, desc: t.desc, count,
+              attrs: `data-browse="topic" data-id="${t.id}"`
+            });
           }).join('')}</div>`;
       }
       if (mode === 'all') {
@@ -897,27 +912,39 @@ const TOPICS = [
         });
       }
       if (mode === 'difficulty') {
-        return LEVELS.map(level => {
-          const methods = METHODS.filter(m => m.level === level.id).sort((a, b) => a.id - b.id);
-          if (!methods.length) return '';
-          return renderGroupSection(level.label, methods.length, methods, {
-            showTopic: true, hideStage: false
-          }, `<span class="level-badge ${level.cls}">${level.label}</span>`);
-        }).join('');
+        return `<h3 class="section-title">Уровни сложности</h3>
+          <div class="topics-grid">${LEVELS.map(level => {
+            const meta = LEVEL_META[level.id];
+            const count = METHODS.filter(m => m.level === level.id).length;
+            return renderBrowseCard({
+              color: meta.color, icon: meta.icon, title: level.label, desc: meta.desc, count,
+              attrs: `data-browse="level" data-id="${level.id}"`
+            });
+          }).join('')}</div>`;
       }
       if (mode === 'stages') {
-        return getStagesOrdered().map(group =>
-          renderGroupSection(group.label, group.methods.length, group.methods, {
-            showTopic: true, showLevel: true, hideStage: true
-          })
-        ).join('');
+        return `<h3 class="section-title">Этапы урока</h3>
+          <div class="topics-grid">${STAGES.map(stage => {
+            const count = METHODS.filter(m => methodFitsStage(m, stage.id)).length;
+            if (!count) return '';
+            return renderBrowseCard({
+              color: stage.color, icon: stage.icon, title: stage.label, desc: stage.desc, count,
+              attrs: `data-browse="stage" data-id="${stage.id}"`
+            });
+          }).join('')}</div>`;
       }
       if (mode === 'skills') {
-        return getSkillsOrdered().map(group =>
-          renderGroupSection(group.label, group.methods.length, group.methods, {
-            showTopic: true, showLevel: true, hideStage: false
-          }, `<span class="group-title">🎯 ${group.label}</span>`)
-        ).join('');
+        return `<h3 class="section-title">Развиваемые навыки</h3>
+          <div class="topics-grid">${getSkillsOrdered().map((group, i) =>
+            renderBrowseCard({
+              color: SKILL_COLORS[i % SKILL_COLORS.length],
+              icon: '🎯',
+              title: group.label,
+              desc: `Приёмы, развивающие навык «${group.label}»`,
+              count: group.methods.length,
+              attrs: `data-browse="skill" data-id="${encodeURIComponent(group.label)}"`
+            })
+          ).join('')}</div>`;
       }
       return '';
     }
@@ -927,8 +954,8 @@ const TOPICS = [
       wrap.innerHTML = ['all', 'topics', 'stages', 'difficulty', 'skills'].map(mode =>
         `<div class="browse-panel${mode === currentMode ? ' active' : ''}" data-mode="${mode}">${buildPanelContent(mode)}</div>`
       ).join('');
-      wrap.querySelectorAll('.topic-card').forEach(card => {
-        card.addEventListener('click', () => showTopic(card.dataset.topic));
+      wrap.querySelectorAll('.topic-card[data-browse]').forEach(card => {
+        card.addEventListener('click', () => openBrowseCard(card.dataset.browse, card.dataset.id));
       });
       bindMethodClicks(wrap);
     }
@@ -974,22 +1001,88 @@ const TOPICS = [
       });
     }
 
-    function showTopic(id) {
-      scrollPositions[currentMode] = window.scrollY;
-      currentTopic = TOPICS.find(t => t.id === id);
-      if (!currentTopic) return;
-      setActiveView('topic');
-      document.getElementById('topicTitle').textContent = currentTopic.title;
-      document.getElementById('topicDesc').textContent = currentTopic.desc;
-      const container = document.getElementById('levelsContainer');
-      container.innerHTML = LEVELS.map(level => {
-        const methods = METHODS.filter(m => m.topic === id && m.level === level.id);
-        if (!methods.length) return '';
-        return renderGroupSection(level.label, methods.length, methods, { hideStage: false },
+    function renderMethodsByLevels(methods, listOpts = {}) {
+      return LEVELS.map(level => {
+        const group = methods.filter(m => m.level === level.id).sort((a, b) => a.id - b.id);
+        if (!group.length) return '';
+        return renderGroupSection(level.label, group.length, group, listOpts,
           `<span class="level-badge ${level.cls}">${level.label}</span>`);
       }).join('');
+    }
+
+    function renderMethodsByTopics(methods, listOpts = {}) {
+      return TOPICS.map(topic => {
+        const group = methods.filter(m => m.topic === topic.id).sort((a, b) => a.id - b.id);
+        if (!group.length) return '';
+        return renderGroupSection(topic.title, group.length, group, listOpts);
+      }).join('');
+    }
+
+    function openCatalogPage({ title, desc, methods, listOpts, groupBy = 'level' }) {
+      scrollPositions[currentMode] = window.scrollY;
+      setActiveView('topic');
+      document.getElementById('topicTitle').textContent = title;
+      document.getElementById('topicDesc').textContent = desc;
+      const container = document.getElementById('levelsContainer');
+      const sorted = [...methods].sort((a, b) => a.id - b.id);
+      const grouped = groupBy === 'topic'
+        ? renderMethodsByTopics(sorted, listOpts)
+        : renderMethodsByLevels(sorted, listOpts);
+      container.innerHTML = grouped ||
+        renderGroupSection('Приёмы', sorted.length, sorted, listOpts);
       bindMethodClicks(container);
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openBrowseCard(type, id) {
+      if (type === 'topic') {
+        const topic = TOPICS.find(t => t.id === id);
+        if (!topic) return;
+        currentTopic = topic;
+        openCatalogPage({
+          title: topic.title,
+          desc: topic.desc,
+          methods: METHODS.filter(m => m.topic === id),
+          listOpts: { hideStage: false }
+        });
+        return;
+      }
+      if (type === 'stage') {
+        const stage = STAGES.find(s => s.id === id);
+        if (!stage) return;
+        currentTopic = null;
+        openCatalogPage({
+          title: stage.label,
+          desc: stage.desc,
+          methods: METHODS.filter(m => methodFitsStage(m, id)),
+          listOpts: { showTopic: true, hideStage: true }
+        });
+        return;
+      }
+      if (type === 'level') {
+        const level = getLevelInfo(id);
+        const meta = LEVEL_META[id];
+        if (!level) return;
+        currentTopic = null;
+        openCatalogPage({
+          title: level.label,
+          desc: meta.desc,
+          methods: METHODS.filter(m => m.level === id),
+          listOpts: { hideStage: false },
+          groupBy: 'topic'
+        });
+        return;
+      }
+      if (type === 'skill') {
+        const skill = decodeURIComponent(id);
+        currentTopic = null;
+        openCatalogPage({
+          title: skill,
+          desc: `Приёмы, развивающие навык «${skill}»`,
+          methods: METHODS.filter(m => getMethodSkills(m).includes(skill)),
+          listOpts: { showTopic: true, showLevel: true, hideStage: false }
+        });
+      }
     }
 
     function pickRandom(arr) {
