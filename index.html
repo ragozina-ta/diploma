@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ИнтегроСтудия — интерактивные приёмы для уроков биологии и химии</title>
+  <title>ИнтегроСтудия — интерактивные приёмы для уроков</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
@@ -525,8 +525,18 @@
       border-top: 1px solid var(--border);
       background: rgba(11,18,32,0.8);
     }
-    footer p { color: var(--muted); font-size: 0.88rem; }
+    footer p { color: var(--muted); font-size: 0.88rem; line-height: 1.7; }
     footer strong { color: var(--accent); }
+    .footer-contacts {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem;
+      margin: 0.75rem 0 0.35rem;
+    }
+    .footer-contacts a {
+      color: var(--text); text-decoration: none; font-weight: 600; font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+    .footer-contacts a:hover { color: var(--accent); }
+    .footer-note { color: var(--accent); font-weight: 700; font-size: 0.95rem; margin-top: 0.25rem; }
     @media (max-width: 640px) {
       header { padding: 1rem; }
       main { padding: 1rem; }
@@ -552,7 +562,7 @@
         <div class="logo-icon">⚗️</div>
         <div>
           <h1>ИнтегроСтудия</h1>
-          <span>Биология × Химия · 10 класс</span>
+          <span>Интерактивные приёмы для уроков</span>
         </div>
       </a>
       <div class="header-badge">39 приёмов · 12 тем</div>
@@ -566,8 +576,8 @@
             <span class="idea-cta-icon">🎲</span>
             <span>Нет идей, какие приёмы использовать на сегодняшнем уроке? Нажми здесь!</span>
           </button>
-          <h2>Оживите уроки биологии и химии</h2>
-          <p>39 приёмов с методикой, примерами, критериями оценки и привязкой к нескольким этапам урока. Смотрите по порядку, темам, этапам или сложности.</p>
+          <h2>Оживите свои уроки</h2>
+          <p>39 приёмов с методикой, примерами, критериями оценки и привязкой к нескольким этапам урока. Подходит для любого предмета — примеры даны на интегрированных уроках биологии и химии 10 класса.</p>
           <div class="stats">
             <div class="stat"><strong>39</strong><span>приёмов</span></div>
             <div class="stat"><strong>12</strong><span>тем</span></div>
@@ -614,6 +624,11 @@
 
     <footer>
       <p>Сайт разработан <strong>Рагозиной Таисией</strong></p>
+      <div class="footer-contacts">
+        <a href="tel:+79133826770">+7-913-382-67-70</a>
+        <a href="https://t.me/ragozina_ta" target="_blank" rel="noopener noreferrer">tg @ragozina_ta</a>
+      </div>
+      <p class="footer-note">Буду рада общению!</p>
     </footer>
   </div>
 
