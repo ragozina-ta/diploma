@@ -577,7 +577,7 @@
             <span>Нет идей, какие приёмы использовать на сегодняшнем уроке? Нажми здесь!</span>
           </button>
           <h2>Оживите свои уроки</h2>
-          <p>39 приёмов с методикой, примерами, критериями оценки и привязкой к нескольким этапам урока. Подходит для любого предмета — примеры даны на интегрированных уроках биологии и химии 10 класса.</p>
+          <p>39 приёмов с методикой, примерами, критериями оценки и привязкой к этапам урока и навыкам. Подходит для любого предмета — примеры даны на интегрированных уроках биологии и химии 10 класса.</p>
           <div class="stats">
             <div class="stat"><strong>39</strong><span>приёмов</span></div>
             <div class="stat"><strong>12</strong><span>тем</span></div>
@@ -596,6 +596,7 @@
           <button class="mode-btn active" data-mode="topics">По темам</button>
           <button class="mode-btn" data-mode="stages">По этапам урока</button>
           <button class="mode-btn" data-mode="difficulty">По сложности</button>
+          <button class="mode-btn" data-mode="skills">По навыкам</button>
         </div>
         <div class="browse-wrap" id="browseWrap"></div>
       </div>
@@ -695,7 +696,7 @@ const TOPICS = [
 
     let currentTopic = null;
     let currentMode = 'topics';
-    const scrollPositions = { all: 0, topics: 0, stages: 0, difficulty: 0 };
+    const scrollPositions = { all: 0, topics: 0, stages: 0, difficulty: 0, skills: 0 };
     let topicPageScroll = 0;
     let pickerPageScroll = 0;
     let activeView = 'home';
@@ -843,6 +844,33 @@ const TOPICS = [
       })).filter(g => g.methods.length);
     }
 
+    function normalizeSkill(skill) {
+      let s = String(skill || '').replace(/\s*\([^)]*\)\s*$/, '').trim();
+      if (/^выстраивание/i.test(s)) s = 'Выстраивание связей';
+      if (/^коммуникация/i.test(s)) s = 'Коммуникация';
+      return s;
+    }
+
+    function getMethodSkills(method) {
+      return [...new Set((method.skills || []).map(normalizeSkill).filter(Boolean))];
+    }
+
+    function getSkillsOrdered() {
+      const map = new Map();
+      for (const m of METHODS) {
+        for (const skill of getMethodSkills(m)) {
+          if (!map.has(skill)) map.set(skill, []);
+          map.get(skill).push(m);
+        }
+      }
+      return [...map.entries()]
+        .map(([label, methods]) => ({
+          label,
+          methods: [...new Map(methods.map(m => [m.id, m])).values()].sort((a, b) => a.id - b.id)
+        }))
+        .sort((a, b) => b.methods.length - a.methods.length || a.label.localeCompare(b.label, 'ru'));
+    }
+
     function updateModeButtons() {
       document.querySelectorAll('.mode-btn').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.mode === currentMode);
@@ -884,12 +912,19 @@ const TOPICS = [
           })
         ).join('');
       }
+      if (mode === 'skills') {
+        return getSkillsOrdered().map(group =>
+          renderGroupSection(group.label, group.methods.length, group.methods, {
+            showTopic: true, showLevel: true, hideStage: false
+          }, `<span class="group-title">🎯 ${group.label}</span>`)
+        ).join('');
+      }
       return '';
     }
 
     function initBrowsePanels() {
       const wrap = document.getElementById('browseWrap');
-      wrap.innerHTML = ['all', 'topics', 'stages', 'difficulty'].map(mode =>
+      wrap.innerHTML = ['all', 'topics', 'stages', 'difficulty', 'skills'].map(mode =>
         `<div class="browse-panel${mode === currentMode ? ' active' : ''}" data-mode="${mode}">${buildPanelContent(mode)}</div>`
       ).join('');
       wrap.querySelectorAll('.topic-card').forEach(card => {
